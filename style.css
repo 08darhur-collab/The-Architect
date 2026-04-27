@@ -1,0 +1,85 @@
+:root {
+    --bg-dark: #090a0f;
+    --surface: #11131a;
+    --text-main: #f8fafc;
+    --text-muted: #64748b;
+    --accent: #00e5ff;
+    --accent-dim: rgba(0, 229, 255, 0.15);
+    --border: #1e293b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-dark); color: var(--text-main);
+    font-family: 'Manrope', sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; padding: 20px; overflow-x: hidden;
+}
+
+.container {
+    max-width: 950px; width: 100%; padding: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px; box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.view { display: none; flex-direction: column; text-align: left; animation: fadeIn 0.4s ease-out; }
+.view.active { display: flex; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Typography */
+.title, .results-header { font-size: 3rem; color: #fff; letter-spacing: -1px; margin-bottom: 5px; font-weight: 800; text-transform: uppercase;}
+.subtitle { font-family: 'Space Mono', monospace; color: var(--accent); font-size: 0.95rem; letter-spacing: 2px; margin-bottom: 40px; text-transform: uppercase; }
+.mono-text { font-family: 'Space Mono', monospace; font-size: 0.85rem; color: var(--text-muted); }
+.highlight { color: var(--accent); margin-bottom: 20px; display: block; border-bottom: 1px solid var(--border); padding-bottom: 10px;}
+.quote-text { font-family: 'Manrope', sans-serif; font-size: 1.15rem; color: var(--text-muted); font-style: italic; margin-bottom: 20px; border-left: 3px solid var(--border); padding-left: 15px;}
+
+/* Boxes */
+.glass-box, .insight-box {
+    background: rgba(255,255,255,0.02); padding: 25px; border-radius: 8px;
+    font-size: 1.05rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.glass-box p { margin-bottom: 15px; }
+.glass-box p:last-child { margin-bottom: 0; }
+
+/* Buttons */
+.btn {
+    width: 100%; padding: 16px; font-family: 'Space Mono', monospace; font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s ease; background: transparent; border: 1px solid var(--border); color: var(--text-main); border-radius: 6px;
+}
+.primary-btn { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); margin-top: 10px; }
+.primary-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent-dim); }
+.secondary-btn { max-width: 350px; margin: 40px 0 0 0; }
+.secondary-btn:hover { border-color: var(--text-main); }
+.ans-btn { background: #0f1118; }
+.ans-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
+
+/* Quiz UI */
+.q-container { min-height: 140px; display: flex; align-items: center; }
+#question-text { font-size: 1.4rem; font-weight: 600; line-height: 1.5; color: #fff; }
+.progress-tracker { width: 100%; margin-bottom: 30px; }
+.progress-bar-bg { width: 100%; height: 4px; background: var(--border); margin-top: 10px; border-radius: 2px; overflow: hidden; }
+#progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+
+/* Results UI */
+.results-layout { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 20px; align-items: flex-start; }
+.visual-panel { flex: 1 1 350px; display: flex; justify-content: center; align-items: center; background: #0b0c10; padding: 20px; border-radius: 12px; border: 1px solid var(--border); }
+canvas { max-width: 100%; height: auto; }
+.data-panel { flex: 1 1 400px; }
+#res-arch { font-size: 2.2rem; color: #fff; margin-bottom: 10px; font-weight: 800; letter-spacing: -1px; }
+
+/* Vector Bars */
+.v-row { display: flex; align-items: center; margin-bottom: 12px; }
+.v-label { width: 90px; font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+.v-bar-bg { flex: 1; height: 6px; background: var(--border); border-radius: 3px; position: relative; overflow: hidden; margin: 0 15px; }
+.v-bar-fill { height: 100%; background: var(--accent); position: absolute; left: 0; top: 0; }
+.v-score { width: 40px; text-align: right; font-family: 'Space Mono', monospace; font-size: 0.8rem; color: #fff; }
+
+@media(max-width: 768px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .title, .results-header { font-size: 2.2rem; }
+    #question-text { font-size: 1.2rem; }
+}

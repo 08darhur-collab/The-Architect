@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Social Grid | 6-Vector Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        
+        <div id="landing-page" class="view active fade-in">
+            <h1 class="title">THE SOCIAL GRID</h1>
+            <p class="subtitle">6-Vector Influence & Strategy Index</p>
+            
+            <div class="glass-box">
+                <p>We are bypassing the theoretical. This is a diagnostic of how you actually survive in the room.</p>
+                <p>This engine measures your social architecture across six isolated vectors: <strong>Mimicry</strong> (adaptation), <strong>Calculus</strong> (transactional logic), <strong>Magnetism</strong> (raw presence), <strong>Opacity</strong> (concealment), <strong>Foresight</strong> (long-game strategy), and <strong>Detachment</strong> (the ability to sever ties).</p>
+                <p>Answer based on how you behave when nobody is watching. The algorithm requires absolute grit.</p>
+            </div>
+
+            <button id="start-btn" class="btn primary-btn">INITIATE CALIBRATION</button>
+        </div>
+
+        <div id="quiz-page" class="view">
+            <div class="progress-tracker">
+                <span id="question-number" class="mono-text">QUERY 1 OF 30</span>
+                <div class="progress-bar-bg"><div id="progress-fill"></div></div>
+            </div>
+            
+            <div class="q-container">
+                <p id="question-text">Loading...</p>
+            </div>
+            
+            <div class="options options-grid">
+                <button class="btn ans-btn" onclick="app.vote(1.0)">ACCURATE</button>
+                <button class="btn ans-btn" onclick="app.vote(0.5)">PARTIAL</button>
+                <button class="btn ans-btn" onclick="app.vote(-0.5)">UNLIKELY</button>
+                <button class="btn ans-btn" onclick="app.vote(-1.0)">FALSE</button>
+            </div>
+        </div>
+
+        <div id="results-page" class="view">
+            <h2 class="results-header">PROFILE ESTABLISHED</h2>
+            
+            <div class="results-layout">
+                <div class="visual-panel">
+                    <canvas id="vector-canvas" width="350" height="350"></canvas>
+                </div>
+
+                <div class="data-panel">
+                    <h3 id="res-arch">The Archetype</h3>
+                    <p id="res-quote" class="quote-text">"Quote goes here."</p>
+                    
+                    <div class="insight-box">
+                        <p id="res-desc">Description</p>
+                    </div>
+
+                    <div class="vector-bars">
+                        <h4 class="mono-text highlight">THE 6 VECTORS</h4>
+                        <div id="bar-container"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="restart-btn" class="btn secondary-btn">WIPE CACHE & RESTART</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
